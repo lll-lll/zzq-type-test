@@ -1,0 +1,24 @@
+name: secres4
+on:
+  workflow_dispatch:
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    environment: prod
+    env:
+      S: ${{ secrets.ZZQ_RESOLVE }}
+    steps:
+      - run: if [ "$S" = "REPO-CANARY-1111" ]; then echo PROD_SAME_VALUE_OK; else echo PROD_DIFF len=${#S}; fi
+  b:
+    runs-on: ubuntu-latest
+    environment: prod-ctl
+    env:
+      S: ${{ secrets.ZZQ_RESOLVE }}
+    steps:
+      - run: if [ "$S" = "REPO-CANARY-1111" ]; then echo CTL_SAME_VALUE_OK; else echo CTL_DIFF len=${#S}; fi
+  c:
+    runs-on: ubuntu-latest
+    env:
+      S: ${{ secrets.ZZQ_RESOLVE }}
+    steps:
+      - run: if [ "$S" = "REPO-CANARY-1111" ]; then echo NOENV_GOT_REPO; else echo NOENV_EMPTY len=${#S}; fi
