@@ -1,0 +1,12 @@
+name: secretest3
+on:
+  workflow_dispatch:
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    environment: prod
+    env:
+      SHARED: ${{ secrets.ZZQ_SHARED }}
+    steps:
+      - run: |
+          if [ "$SHARED" = "ENV-PROD-2222" ]; then echo PROD_HIT_ENV; elif [ "$SHARED" = "REPO-CANARY-1111" ]; then echo PROD_GOT_REPO; else echo PROD_EMPTY_len=${#SHARED}; fi
