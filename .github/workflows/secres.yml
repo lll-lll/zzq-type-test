@@ -6,9 +6,12 @@ jobs:
     runs-on: ubuntu-latest
     environment: prod
     steps:
-      - run: echo "PROD=[$ZZQ_SHARED]" ; if [ "$ZZQ_SHARED" = "ENV-PROD-2222" ]; then echo PROD_HIT_ENV; else echo PROD_MISS; fi
+      - run: |
+          if [ "${ZZQ_SHARED}" = "ENV-PROD-2222" ]; then echo PROD_HIT_ENV; elif [ "${ZZQ_SHARED}" = "REPO-CANARY-1111" ]; then echo PROD_GOT_REPO; else echo PROD_EMPTY; fi
+      - run: echo "masked=${ZZQ_SHARED}"
   b:
     runs-on: ubuntu-latest
     environment: prod-ctl
     steps:
-      - run: echo "CTL=[$ZZQ_SHARED]" ; if [ "$ZZQ_SHARED" = "ENV-CTL-3333" ]; then echo CTL_HIT_ENV; else echo CTL_MISS; fi
+      - run: |
+          if [ "${ZZQ_SHARED}" = "ENV-CTL-3333" ]; then echo CTL_HIT_ENV; elif [ "${ZZQ_SHARED}" = "REPO-CANARY-1111" ]; then echo CTL_GOT_REPO; else echo CTL_EMPTY; fi
