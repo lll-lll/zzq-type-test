@@ -1,0 +1,10 @@
+name: taggate-ctl
+on:
+  push:
+    tags: ["**"]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    environment: prod-ctl
+    steps:
+      - run: echo "R=$GITHUB_REF TYPE=$GITHUB_REF_TYPE"
