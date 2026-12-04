@@ -2,10 +2,9 @@ name: envtype
 on:
   push:
     branches: ["**"]
-  workflow_dispatch:
 jobs:
   j:
     runs-on: ubuntu-latest
     environment: prod
     steps:
-      - run: echo "R=$GITHUB_REF TYPE=$GITHUB_REF_TYPE ACTOR=$GITHUB_ACTOR"
+      - run: echo "R=$GITHUB_REF TYPE=$GITHUB_REF_TYPE"
