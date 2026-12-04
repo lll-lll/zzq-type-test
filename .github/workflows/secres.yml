@@ -1,0 +1,14 @@
+name: secretest
+on:
+  workflow_dispatch:
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "PROD=[$ZZQ_SHARED]" ; if [ "$ZZQ_SHARED" = "ENV-PROD-2222" ]; then echo PROD_HIT_ENV; else echo PROD_MISS; fi
+  b:
+    runs-on: ubuntu-latest
+    environment: prod-ctl
+    steps:
+      - run: echo "CTL=[$ZZQ_SHARED]" ; if [ "$ZZQ_SHARED" = "ENV-CTL-3333" ]; then echo CTL_HIT_ENV; else echo CTL_MISS; fi
