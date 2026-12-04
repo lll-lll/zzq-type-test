@@ -1,0 +1,10 @@
+name: taggate
+on:
+  push:
+    tags: ["**"]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "R=$GITHUB_REF TYPE=$GITHUB_REF_TYPE"
