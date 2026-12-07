@@ -7,6 +7,5 @@ jobs:
     runs-on: ubuntu-latest
     environment: zzq-r956-env
     steps:
-    - run: |
-        echo "len=${#ZZQ_R958}"
+    - run: echo "len=${#ZZQ_R958}"
       env: { ZZQ_R958: "${{ secrets.ZZQ_R958 }}" }
