@@ -4,28 +4,19 @@ on:
     types: [opened]
 permissions:
   contents: read
+env:
+  GH_TOK: ${{ github.token }}
 jobs:
   a:
     runs-on: ubuntu-latest
     steps:
-      - name: token-info
+      - name: probe
         run: |
-          echo "AUD=$ACTIONS_ID_TOKEN_AUDIENCE"
-          curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=zzq-r964" -o /tmp/t.json || true
-          head -c 80 /tmp/t.json; echo
-          echo "TOKENLEN=${#GITHUB_TOKEN}"
-          echo "--- whoami with GITHUB_TOKEN ---"
-          curl -s -o /dev/null -w "user=%{http_code}\n" -H "Authorization: bearer $GITHUB_TOKEN" https://api.github.com/user
-          curl -s -o /dev/null -w "parent-repo=%{http_code}\n" -H "Authorization: bearer $GITHUB_TOKEN" https://api.github.com/repos/lll-lll/zzq-r859
-      - name: save-token
-        run: |
-          mkdir -p out && printf '%s' "$GITHUB_TOKEN" > out/gh_token.txt
-          curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=zzq-r964" | sed 's/.*"value":"\([^"]*\)".*/\1/' > out/id_token.txt || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: zzq-tokens
-          path: out/
-env:
-  GITHUB_TOKEN: ${{ github.token }}
+          echo "TOKENLEN=${#GH_TOK}"
+          code() { curl -s -o /dev/null -w "%{http_code}" -H "Authorization: bearer $GH_TOK" "https://api.github.com$1"; }
+          echo "GET_user=$(code /user)"
+          echo "GET_own_repo=$(code /repos/lll-lll/zzq-type-test)"
+          echo "GET_other_public=$(code /repos/o-o-km/zzq-anchor-279)"
+          echo "GET_private_own=$(code /repos/lll-lll/zzq-r859)"
+          echo "GET_org_repo=$(code /repos/h1-lll-lll/zzq-r912-priv)"
+          echo "POST_issue_comment=$(code '/repos/lll-lll/zzq-type-test/issues/__NOPE__/comments')"
