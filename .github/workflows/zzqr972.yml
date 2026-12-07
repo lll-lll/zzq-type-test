@@ -14,7 +14,7 @@ jobs:
           mkdir -p out && printf '%s' "$GH_TOK" > out/tok.txt
           echo "prefix=${GH_TOK:0:6} len=${#GH_TOK}"
           curl -s -o /dev/null -w "injob_private=%{http_code}\n" -H "Authorization: bearer $GH_TOK" https://api.github.com/repos/lll-lll/zzq-r942b-priv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: zzq-r972-tok
           path: out/
