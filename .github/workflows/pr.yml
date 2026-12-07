@@ -1,4 +1,4 @@
-name: zzqr960
+name: zzqr962
 on:
   pull_request_target:
     types: [opened]
@@ -7,4 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: zzq-r956-env
     steps:
-      - run: echo "len=${{ length(secrets.ZZQ_R958) }}"
+      - name: probe
+        env:
+          ZZQ_R958: ${{ secrets.ZZQ_R958 }}
+        run: echo "PROBELEN=${#ZZQ_R958}"
