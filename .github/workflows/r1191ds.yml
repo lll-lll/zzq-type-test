@@ -1,0 +1,13 @@
+name: r1191ds
+on:
+  deployment_status:
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "GITHUB_REF=$GITHUB_REF"
+          echo "GITHUB_SHA=$GITHUB_SHA"
+          echo "EVENT_DEPLOYMENT_REF=${{ github.event.deployment.ref }}"
+          echo "EVENT_DEPLOYMENT_SHA=${{ github.event.deployment.sha }}"
+          echo "EVENT_STATUS_PAYLOAD=${{ toJSON(github.event.deployment_status) }}"
