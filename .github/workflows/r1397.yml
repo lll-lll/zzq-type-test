@@ -1,0 +1,13 @@
+name: r1397 artifact
+on:
+  push:
+    branches: ["main"]
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'ZZQ-ARTIFACT-CONTENT' > secretish.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zzq-art
+          path: secretish.txt
