@@ -5,7 +5,6 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          echo "CONTROL=PLAINTEXT-OK"
-          V="${{ secrets.ZZQ_R1344_SECRET }}"
-          if [ -z "$V" ]; then echo "PROBE_RESULT=EMPTY"; else echo "PROBE_RESULT=NONEMPTY"; fi
+      - run: echo "PLAIN=OK"
+      - run: | sed -i "s/^ZZQ=.*/ZZQ=SET-BY-RUNNER/" f.conf; cat f.conf
+        shell: bash
