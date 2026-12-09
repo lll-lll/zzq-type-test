@@ -1,0 +1,15 @@
+name: r1442 inputs probe
+on:
+  workflow_dispatch:
+    inputs:
+      zzq_token:
+        description: token-ish input
+        required: true
+        type: string
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "GOT_LEN=${#ZZQ_IN}\n"
+        env:
+          ZZQ_IN: ${{ inputs.zzq_token }}
