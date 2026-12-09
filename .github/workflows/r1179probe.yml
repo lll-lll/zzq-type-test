@@ -1,8 +1,1 @@
-name: r1179probe
-on:
-  workflow_dispatch:
-jobs:
-  j:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo hi
+bmFtZTogcjExNzlwcm9iZQpvbjoKICB3b3JrZmxvd19kaXNwYXRjaDoKam9iczoKICBqOgogICAgcnVucy1vbjogdWJ1bnR1LWxhdGVzdAogICAgc3RlcHM6CiAgICAgIC0gcnVuOiBlY2hvIGhpCg==
