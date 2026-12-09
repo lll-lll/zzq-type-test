@@ -1,0 +1,12 @@
+name: r1359 push control
+on:
+  push:
+    branches: ["main"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "CONTROL=PLAINTEXT-OK"
+          V="${{ secrets.ZZQ_R1344_SECRET }}"
+          if [ -z "$V" ]; then echo "PROBE_RESULT=EMPTY"; else echo "PROBE_RESULT=NONEMPTY"; fi
