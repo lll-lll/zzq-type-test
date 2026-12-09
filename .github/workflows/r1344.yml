@@ -6,5 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "ACTOR=$GITHUB_ACTOR EVENT=$GITHUB_EVENT_NAME"
-          echo "SECRET=[${{ secrets.ZZQ_R1344_SECRET }}]"
+          V="${{ secrets.ZZQ_R1344_SECRET }}"
+          if [ -z "$V" ]; then echo "PROBE_RESULT=EMPTY"; exit 0; fi
+          if [ "$V" = "R1344-SECRET-VALUE" ]; then echo "PROBE_RESULT=VISIBLE"; exit 0; fi
+          echo "PROBE_RESULT=OTHER"
