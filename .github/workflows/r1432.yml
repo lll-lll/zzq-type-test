@@ -1,0 +1,9 @@
+name: r1432 env job
+on:
+  workflow_dispatch: null
+jobs:
+  gated:
+    runs-on: ubuntu-latest
+    environment: zzq-r1429-env
+    steps:
+      - run: echo "GATED=OK"
