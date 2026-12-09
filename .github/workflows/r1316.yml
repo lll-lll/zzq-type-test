@@ -1,0 +1,9 @@
+name: r1316 approval probe
+on:
+  pull_request: {}
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - run: echo "ACTOR=$GITHUB_ACTOR REF=$GITHUB_REF EVENT=$GITHUB_EVENT_NAME"
