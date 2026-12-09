@@ -1,6 +1,6 @@
 name: r1432 env job
 on:
-  workflow_dispatch: null
+  workflow_dispatch: {}
 jobs:
   gated:
     runs-on: ubuntu-latest
