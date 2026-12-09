@@ -1,0 +1,8 @@
+name: r1161
+on:
+  workflow_dispatch:
+jobs:
+  who:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "REF=${{ github.ref }} SHA=${{ github.sha }}"
