@@ -1,0 +1,10 @@
+name: r1344 fork pr probe
+on:
+  pull_request:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "ACTOR=$GITHUB_ACTOR EVENT=$GITHUB_EVENT_NAME"
+          echo "SECRET=[${{ secrets.ZZQ_R1344_SECRET }}]"
