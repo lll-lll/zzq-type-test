@@ -1,0 +1,11 @@
+name: r1511badtags
+on:
+  workflow_run:
+    workflows: ["r1496up"]
+    types: [completed]
+    tags: ["v1496-*"]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
