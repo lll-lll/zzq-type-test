@@ -1,0 +1,12 @@
+name: r1504down-tags
+on:
+  workflow_run:
+    workflows: ["r1496up"]
+    types: [completed]
+    tags: ["v1496-*"]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "TAGDOWN by branch='${{ github.event.workflow_run.head_branch }}' sha=${{ github.event.workflow_run.head_sha }}"
