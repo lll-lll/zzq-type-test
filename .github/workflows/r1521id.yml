@@ -1,0 +1,15 @@
+name: r1521down-id
+on:
+  workflow_run:
+    workflows: ["r1496up"]
+    types: [completed]
+    branches: ["main"]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "MAPDOWN upstream_id=${{ github.event.workflow_run.id }}"
+          echo "MAPDOWN upstream_run_number=${{ github.event.workflow_run.run_number }}"
+          echo "MAPDOWN upstream_event=${{ github.event.workflow_run.event }}"
+          echo "MAPDOWN head_branch='${{ github.event.workflow_run.head_branch }}' head_sha=${{ github.event.workflow_run.head_sha }}"
