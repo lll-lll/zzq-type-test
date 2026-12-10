@@ -1,0 +1,8 @@
+name: r1496up
+on:
+  push: {}
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "up $GITHUB_REF_NAME type=$GITHUB_REF_TYPE"
