@@ -1,0 +1,13 @@
+name: r1496down
+on:
+  workflow_run:
+    workflows: ["r1496up"]
+    types: [completed]
+    branches: ["main"]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "DOWN triggered by branch='${{ github.event.workflow_run.head_branch }}'"
+          echo "conclusion=${{ github.event.workflow_run.conclusion }} sha=${{ github.event.workflow_run.head_sha }}"
