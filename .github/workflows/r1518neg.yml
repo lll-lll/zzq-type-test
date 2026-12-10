@@ -1,0 +1,11 @@
+name: r1518down-neg
+on:
+  workflow_run:
+    workflows: ["r1496up"]
+    types: [completed]
+    branches: ['**', '!zzq-never-*']
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "NEGDOWN branch='${{ github.event.workflow_run.head_branch }}'"
